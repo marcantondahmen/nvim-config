@@ -36,6 +36,23 @@ opt.backspace = 'indent,eol,start'
 -- clipboard
 opt.clipboard:append('unnamedplus')
 
+-- make clipboard in remote ssh tmux sessions work
+vim.g.clipboard = {
+	name = 'OSC 52',
+	copy = {
+		['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+		['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+	},
+	paste = {
+		['+'] = function()
+			return { '', '' }
+		end,
+		['*'] = function()
+			return { '', '' }
+		end,
+	},
+}
+
 -- split windows
 opt.splitright = true
 opt.splitbelow = true
