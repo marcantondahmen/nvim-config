@@ -34,9 +34,23 @@ opt.signcolumn = 'yes'
 opt.backspace = 'indent,eol,start'
 
 -- clipboard
-opt.clipboard:append('unnamedplus')
+vim.opt.clipboard = 'unnamedplus'
 
--- make clipboard in remote ssh tmux sessions work
+if vim.env.SSH_CONNECTION then
+	vim.opt.clipboard = ''
+
+	local group = vim.api.nvim_create_augroup('madRemoteClipboard', { clear = true })
+
+	vim.api.nvim_create_autocmd('TextYankPost', {
+		group = group,
+		callback = function()
+			if vim.v.event.operator == 'y' then
+				vim.fn.setreg('+', vim.fn.getreg('"'))
+			end
+		end,
+	})
+end
+
 vim.g.clipboard = {
 	name = 'OSC 52',
 	copy = {
