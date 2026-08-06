@@ -39,6 +39,22 @@ vim.opt.clipboard = 'unnamedplus'
 if vim.env.SSH_CONNECTION then
 	vim.opt.clipboard = ''
 
+	vim.g.clipboard = {
+		name = 'OSC 52',
+		copy = {
+			['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+			['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+		},
+		paste = {
+			['+'] = function()
+				return { '', '' }
+			end,
+			['*'] = function()
+				return { '', '' }
+			end,
+		},
+	}
+
 	local group = vim.api.nvim_create_augroup('madRemoteClipboard', { clear = true })
 
 	vim.api.nvim_create_autocmd('TextYankPost', {
@@ -50,22 +66,6 @@ if vim.env.SSH_CONNECTION then
 		end,
 	})
 end
-
-vim.g.clipboard = {
-	name = 'OSC 52',
-	copy = {
-		['+'] = require('vim.ui.clipboard.osc52').copy('+'),
-		['*'] = require('vim.ui.clipboard.osc52').copy('*'),
-	},
-	paste = {
-		['+'] = function()
-			return { '', '' }
-		end,
-		['*'] = function()
-			return { '', '' }
-		end,
-	},
-}
 
 -- split windows
 opt.splitright = true
