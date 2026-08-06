@@ -1,4 +1,5 @@
 local opt = vim.opt
+local madCoreOptionsGroup = vim.api.nvim_create_augroup('madCoreOptions', { clear = true })
 
 -- line numbers
 opt.relativenumber = true
@@ -55,10 +56,8 @@ if vim.env.SSH_CONNECTION then
 		},
 	}
 
-	local group = vim.api.nvim_create_augroup('madRemoteClipboard', { clear = true })
-
 	vim.api.nvim_create_autocmd('TextYankPost', {
-		group = group,
+		group = madCoreOptionsGroup,
 		callback = function()
 			if vim.v.event.operator == 'y' then
 				vim.fn.setreg('+', vim.fn.getreg('"'))
@@ -91,11 +90,32 @@ vim.filetype.add({
 	},
 })
 
--- reload buffer when entering or gaining focus and clear command line
-vim.cmd([[
-	augroup madCoreOptions
-		autocmd!
-		autocmd FocusGained,BufEnter * checktime
-		autocmd CmdlineLeave : echo ''
-	augroup end
-]])
+-- reload buffer when entering or gaining focus
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter' }, {
+	group = madCoreOptionsGroup,
+	callback = function()
+		vim.cmd.checktime()
+	end,
+})
+
+-- clear command line
+vim.api.nvim_create_autocmd('CmdlineLeave', {
+	group = madCoreOptionsGroup,
+	pattern = ':',
+	callback = function()
+		vim.cmd.echo("''")
+	end,
+})
+
+-- open file at last cursor position
+vim.api.nvim_create_autocmd('BufReadPost', {
+	group = madCoreOptionsGroup,
+	pattern = { '*' },
+	callback = function()
+		local mark = vim.api.nvim_buf_get_mark(0, '"')
+		local lcount = vim.api.nvim_buf_line_count(0)
+		if mark[1] > 0 and mark[1] <= lcount then
+			pcall(vim.api.nvim_win_set_cursor, 0, mark)
+		end
+	end,
+})
