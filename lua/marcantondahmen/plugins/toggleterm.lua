@@ -69,17 +69,6 @@ return {
 			psalm:toggle()
 		end
 
-		local gitui = Terminal:new({
-			cmd = 'gitui',
-			hidden = false,
-			close_on_exit = true,
-			direction = 'float',
-		})
-
-		function GitUI()
-			gitui:toggle()
-		end
-
 		local lazydocker = Terminal:new({
 			cmd = 'lazydocker',
 			hidden = false,

@@ -53,7 +53,6 @@ work correctly:
 - Python3 provider (see below)
 - node neovim package (see below)
 - unzip (probably only WSL)
-- [Gitui](https://github.com/extrawurst/gitui)
 - [Lazydocker](https://github.com/jesseduffield/lazydocker)
 - [Tig](https://jonas.github.io/tig/)
 - PHP (for Composer)
@@ -70,7 +69,6 @@ brew install gnu-sed
 brew install sad
 brew install bat
 brew install wget
-brew install gitui
 brew install tig
 brew install lazydocker
 python3 -m pip install --user --upgrade pynvim
@@ -139,7 +137,6 @@ There are also some custom settings and extensions:
 - [Script Runner](lua/telescope/_extensions/scripts.lua)
 - [PHPUnit](https://github.com/marcantondahmen/nvim-config/blob/master/lua/marcantondahmen/plugins/toggleterm.lua#L50)
 - [Psalm](https://github.com/marcantondahmen/nvim-config/blob/master/lua/marcantondahmen/plugins/toggleterm.lua#L61)
-- [Gitui](https://github.com/marcantondahmen/nvim-config/blob/master/lua/marcantondahmen/plugins/toggleterm.lua#L72)
 - [Lazydocker](https://github.com/marcantondahmen/nvim-config/blob/master/lua/marcantondahmen/plugins/toggleterm.lua#L83)
 - [Tig](https://github.com/marcantondahmen/nvim-config/blob/master/lua/marcantondahmen/plugins/toggleterm.lua#L94)
 - [sad](https://github.com/marcantondahmen/nvim-config/blob/master/lua/marcantondahmen/plugins/toggleterm.lua#L105)

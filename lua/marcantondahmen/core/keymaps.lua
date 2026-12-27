@@ -38,7 +38,6 @@ keymaps.whichKeyMaps = {
 		},
 		g = {
 			name = '+Git',
-			u = { ':lua GitUI()<cr>', 'Open Gitui' },
 			l = { ':lua Tig()<cr>', 'Open Tig log' },
 			p = { ':Gitsigns preview_hunk<cr>', 'Preview hunk' },
 			r = { ':Gitsigns reset_hunk<cr>', 'Reset hunk' },
